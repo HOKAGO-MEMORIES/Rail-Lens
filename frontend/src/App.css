@@ -1,0 +1,504 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #f4f6f8;
+  --text-primary: #121625;
+  --text-secondary: #5a627a;
+  --accent-color: #0c2356; /* Deep Railway Navy */
+  --accent-hover: #07153a;
+  --error-color: #c62828;
+  --success-color: #2e7d32;
+  --surface-color: #ffffff;
+  --surface-border: #e2e5ec;
+  --glass-shadow: 0 4px 16px rgba(12, 35, 86, 0.05);
+  --border-radius-lg: 16px;
+  --border-radius-md: 12px;
+  --border-radius-sm: 6px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+#root {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.glass-panel {
+  background: var(--surface-color);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius-lg);
+  padding: 28px;
+  box-shadow: var(--glass-shadow);
+  margin-bottom: 24px;
+  animation: slideUp 0.3s ease-out forwards;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--accent-color);
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  margin-top: 20px;
+  color: var(--accent-color);
+}
+
+p {
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+.subtitle {
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+/* Railway Style Upload Area */
+.upload-area {
+  border: 2px dashed rgba(12, 35, 86, 0.2);
+  border-radius: var(--border-radius-md);
+  padding: 32px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: #fcfdfe;
+  margin-bottom: 20px;
+}
+
+.upload-area:hover, .upload-area.has-images {
+  border-color: var(--accent-color);
+  background: #f7f9fc;
+}
+
+.upload-input {
+  display: none;
+}
+
+.upload-text {
+  font-weight: 600;
+  color: var(--accent-color);
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.upload-hint {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+.image-preview-container {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 0 12px;
+  margin-bottom: 16px;
+}
+
+.image-preview-card {
+  position: relative;
+  flex: 0 0 100px;
+  height: 130px;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid var(--surface-border);
+}
+
+.image-preview-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.remove-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(12, 35, 86, 0.85);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.15s;
+}
+
+.remove-btn:hover {
+  background: var(--error-color);
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 14px 16px;
+  border-radius: var(--border-radius-md);
+  background: #f8fafc;
+  border: 1px solid var(--surface-border);
+  transition: all 0.15s;
+}
+
+.radio-label:hover {
+  background: #f1f5f9;
+}
+
+.radio-label.selected {
+  background: #ffffff;
+  border-color: var(--accent-color);
+  box-shadow: 0 2px 10px rgba(12, 35, 86, 0.04);
+}
+
+.radio-input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-color);
+}
+
+/* Premium Primary Buttons */
+.btn-primary {
+  width: 100%;
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: var(--border-radius-md);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 48px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  background: #cbd5e1;
+  color: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  width: 100%;
+  background: #ffffff;
+  color: var(--text-primary);
+  border: 1px solid var(--surface-border);
+  padding: 14px;
+  border-radius: var(--border-radius-md);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-top: 12px;
+  min-height: 44px;
+}
+
+.btn-secondary:hover {
+  background: #f8fafc;
+  border-color: var(--text-secondary);
+}
+
+.error-message {
+  color: var(--error-color);
+  background: rgba(198, 40, 40, 0.05);
+  border: 1px solid rgba(198, 40, 40, 0.1);
+  padding: 12px 16px;
+  border-radius: var(--border-radius-sm);
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.notice-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 16px;
+  line-height: 1.4;
+}
+
+/* Premium Railway Result Section Styles */
+.result-section {
+  background: #fcfdfe;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius-md);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.result-section-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  margin-top: 0;
+  font-weight: 700;
+}
+
+/* Railway Station Connection Node Design */
+.trip-route-nodes {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 4px;
+  position: relative;
+}
+
+.station-node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.station-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid var(--accent-color);
+  background: white;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.station-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.route-line-connector {
+  flex-grow: 1;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent-color),
+    var(--accent-color) 6px,
+    transparent 6px,
+    transparent 12px
+  ); /* Dashed railway track pattern */
+  min-width: 30px;
+}
+
+.recommendation-card {
+  border-left: 4px solid var(--accent-color);
+  background: #f8fafc;
+}
+
+.recommendation-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-color);
+  margin-bottom: 4px;
+}
+
+.recommendation-meta {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+/* Premium Semantic Badges */
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: var(--border-radius-sm);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: #f1f5f9;
+  color: var(--text-secondary);
+}
+
+/* Category-specific badges */
+.badge.cat-metropolitan_subway {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid rgba(3, 105, 161, 0.15);
+}
+
+.badge.cat-high_speed_rail {
+  background: #faf5ff;
+  color: #6b21a8;
+  border: 1px solid rgba(107, 33, 168, 0.15);
+}
+
+.badge.cat-intercity_rail {
+  background: #f5f3ff;
+  color: #5b21b6;
+  border: 1px solid rgba(91, 33, 182, 0.15);
+}
+
+.badge.cat-walk {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* Ticket Requirement specific badges */
+.badge.req-separate_ticket_required {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid rgba(185, 28, 28, 0.15);
+}
+
+.badge.req-transit_card_generally_accepted {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid rgba(22, 101, 52, 0.15);
+}
+
+.badge.req-needs_confirmation {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid rgba(146, 64, 14, 0.15);
+}
+
+.badge.warning {
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid rgba(180, 83, 9, 0.15);
+  font-weight: 600;
+}
+
+.reasons-list {
+  list-style: none;
+}
+
+.reasons-list li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.reasons-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--success-color);
+  font-weight: bold;
+}
+
+.alt-item {
+  border-bottom: 1px solid var(--surface-border);
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+
+.alt-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.alt-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.alt-meta {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.bullet-list {
+  padding-left: 20px;
+}
+
+.bullet-list li {
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+/* Premium Loading Spinner */
+.spinner {
+  border: 2px solid rgba(12, 35, 86, 0.1);
+  border-radius: 50%;
+  border-top: 2px solid var(--accent-color);
+  width: 28px;
+  height: 28px;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.analyzing-container {
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
