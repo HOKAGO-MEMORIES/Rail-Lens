@@ -8,21 +8,21 @@ RUN npm run build
 
 # Stage 2: Build FastAPI Backend and serve static files
 FROM python:3.11-slim
-WORKDIR /app
+WORKDIR /app/backend
 
 # Copy backend requirements and install
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy backend source
-COPY backend/ ./backend/
+COPY backend/ .
 
 # Copy built frontend assets to a directory FastAPI will serve
-COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
+COPY --from=frontend-builder /app/frontend/dist /app/frontend/dist
 
 # Expose port (Cloud Run sets PORT, we default to 8080)
 ENV PORT=8080
 EXPOSE 8080
 
 # Run Uvicorn server
-CMD ["sh", "-c", "uvicorn backend.main:app --host 0.0.0.0 --port ${PORT}"]
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT}"]
